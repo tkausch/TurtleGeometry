@@ -1,6 +1,6 @@
 //
 //  Circles.swift
-//  TurtleSamples
+//  TurtleSamplesKit
 //
 //  # Circles
 //  After all these straight line drawings, it is natural to ask whether the turtle can also draw curves -
@@ -106,21 +106,10 @@ enum Circles {
         }
     }
 
-    static let all: [(name: String, drawing: @Sendable () -> Drawing)] = [
-        ("3-circle", circle),
-        ("3-circles", circles),
-        ("3-flower", flower),
-        ("3-sun", sun),
+    static let samples: [Sample] = [
+        Sample(name: "circle", chapter: 3, chapterTitle: "Circles", summary: "A circle made of 360 small steps", draw: circle),
+        Sample(name: "circles", chapter: 3, chapterTitle: "Circles", summary: "Nine circles, each rotated by 40 degrees", draw: circles),
+        Sample(name: "flower", chapter: 3, chapterTitle: "Circles", summary: "Six petals made of 60 degree arcs", draw: flower),
+        Sample(name: "sun", chapter: 3, chapterTitle: "Circles", summary: "Nine rays made of quarter arcs", draw: sun),
     ]
 }
-
-#if canImport(Playgrounds)
-import Playgrounds
-
-#Playground("3 · Circles") {
-    let circle = Circles.circle()
-    let circles = Circles.circles()
-    let flower = Circles.flower()
-    let sun = Circles.sun()
-}
-#endif

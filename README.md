@@ -2,7 +2,6 @@
 
 [![Swift](https://img.shields.io/badge/Swift-6-blue.svg)](https://swift.org)
 [![Xcode](https://img.shields.io/badge/Xcode-16+-blue.svg)]()
-[![Swift Playgrounds](https://img.shields.io/badge/Swift_Playgrounds-available-blue.svg)](https://swift.org)
 ![License](https://img.shields.io/badge/license-GPL-blue)
 
 
@@ -51,7 +50,7 @@ A `Drawing` is a plain value holding the canvas and every line the turtle drew, 
 * `drawing.image` renders it as a `UIImage` (iOS, tvOS) or `NSImage` (macOS).
 * `drawing.pngData()` renders it as PNG data, for saving to a file.
 * `DrawingView(drawing)` shows it in SwiftUI; `DrawingView(drawing, animationDuration: 5)` lets the lines appear one by one.
-* In a playground the drawing shows up as a picture.
+* In an Xcode playground the drawing shows up as a picture.
 
 To change the canvas size or background, pass a canvas: `Turtle.draw(on: Canvas(size: Vec2D(400, 300), color: .white)) { … }`.
 
@@ -59,22 +58,23 @@ To change the canvas size or background, pass a canvas: `Turtle.draw(on: Canvas(
 
 ## Samples
 
-The `TurtleSamples` target contains the samples from the [Turtle Geometry](https://direct.mit.edu/books/book/4663/Turtle-GeometryThe-Computer-as-a-Medium-for) book, one file per chapter: `Introduction`, `Procedures`, `Circles` and `Polygons`.
-
-### In Xcode 26 or later
-
-1. Open `Package.swift` in Xcode.
-2. Open one of the files in `Sources/TurtleSamples`.
-3. Show the canvas (Editor ▸ Canvas). The `#Playground` blocks at the end of each file run and show the drawings. Change a sample and the canvas updates.
-
-### From the terminal
+The `TurtleSamples` command line tool renders the samples from the [Turtle Geometry](https://direct.mit.edu/books/book/4663/Turtle-GeometryThe-Computer-as-a-Medium-for) book to PNG files. It needs only the Swift toolchain, no Xcode.
 
 ```sh
-swift run TurtleSamples            # writes PNGs to ./SampleOutput
-swift run TurtleSamples ~/Desktop/turtle
+swift run TurtleSamples                        # all samples to ./SampleOutput
+swift run TurtleSamples list                   # list the samples
+swift run TurtleSamples render flower sun --open
+swift run TurtleSamples -o ~/Desktop/turtle --scale 1
+swift run TurtleSamples --help
 ```
 
-This works with the Swift toolchain alone, no Xcode needed.
+| Option | Meaning |
+| --- | --- |
+| `-o`, `--output <dir>` | Output directory, `SampleOutput` by default |
+| `--scale <n>` | Pixel scale from 1 to 8, default 2 (1600 × 1600 pixels) |
+| `--open` | Open the images when done (macOS) |
+
+The samples live in `Sources/TurtleSamplesKit`, one file per chapter: `Introduction`, `Procedures`, `Circles` and `Polygons`. To add a sample, write a function returning a `Drawing` and add it to the chapter's `samples` list.
 
 ## Integrate Library with Swift Package Manager
 
@@ -88,7 +88,7 @@ Or add it to your `Package.swift`:
 
 ## Requirements
 
-* Swift 6 (Xcode 16 or later); Xcode 26 for the `#Playground` samples
+* Swift 6 (Xcode 16 or later)
 * iOS 13, macOS 10.15, tvOS 13 or watchOS 6 or later
 * `DrawingView` needs iOS 15, macOS 12, tvOS 15 or watchOS 8
 

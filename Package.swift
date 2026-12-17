@@ -19,12 +19,18 @@ let package = Package(
     targets: [
         .target(
             name: "TurtleGeometry"),
+        .target(
+            name: "TurtleSamplesKit",
+            dependencies: ["TurtleGeometry"]),
         .executableTarget(
             name: "TurtleSamples",
-            dependencies: ["TurtleGeometry"]),
+            dependencies: ["TurtleSamplesKit"]),
         .testTarget(
             name: "TurtleGeometryTests",
             dependencies: ["TurtleGeometry"]),
+        .testTarget(
+            name: "TurtleSamplesTests",
+            dependencies: ["TurtleSamplesKit", "TurtleGeometry"]),
     ],
     swiftLanguageModes: [.v6]
 )

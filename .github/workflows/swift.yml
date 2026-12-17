@@ -19,3 +19,8 @@ jobs:
       run: swift test -v
     - name: Render samples
       run: swift run TurtleSamples
+    - name: Upload sample images
+      uses: actions/upload-artifact@v4
+      with:
+        name: sample-images
+        path: SampleOutput/

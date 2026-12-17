@@ -1,6 +1,6 @@
 //
 //  Polygons.swift
-//  TurtleSamples
+//  TurtleSamplesKit
 //
 //  # Polygons
 //  Here is one of the simplest figures to draw: go `forward` some fixed amount, turn `right` some fixed
@@ -44,17 +44,8 @@ enum Polygons {
         }
     }
 
-    static let all: [(name: String, drawing: @Sendable () -> Drawing)] = [
-        ("4-hexagon", hexagon),
-        ("4-star", star),
+    static let samples: [Sample] = [
+        Sample(name: "hexagon", chapter: 4, chapterTitle: "Polygons", summary: "A polygon turning 60 degrees", draw: hexagon),
+        Sample(name: "star", chapter: 4, chapterTitle: "Polygons", summary: "A polygon turning 144 degrees", draw: star),
     ]
 }
-
-#if canImport(Playgrounds)
-import Playgrounds
-
-#Playground("4 · Polygons") {
-    let hexagon = Polygons.hexagon()
-    let star = Polygons.star()
-}
-#endif

@@ -1,6 +1,6 @@
 //
 //  Introduction.swift
-//  TurtleSamples
+//  TurtleSamplesKit
 //
 //  # Introduction to Turtle Geometry
 //
@@ -39,15 +39,7 @@ enum Introduction {
         }
     }
 
-    static let all: [(name: String, drawing: @Sendable () -> Drawing)] = [
-        ("1-funnyThing", funnyThing),
+    static let samples: [Sample] = [
+        Sample(name: "funnyThing", chapter: 1, chapterTitle: "Introduction", summary: "A figure drawn with forward and right", draw: funnyThing),
     ]
 }
-
-#if canImport(Playgrounds)
-import Playgrounds
-
-#Playground("1 · Introduction") {
-    let funnyThing = Introduction.funnyThing()
-}
-#endif

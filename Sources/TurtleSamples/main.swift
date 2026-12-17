@@ -2,34 +2,87 @@
 //  main.swift
 //  TurtleSamples
 //
-//  Renders every sample drawing to a PNG file:
-//
-//      swift run TurtleSamples [output-directory]
-//
-//  In Xcode 26 or later, open any sample file and its `#Playground` blocks show the drawings in the canvas.
+//  Renders the Turtle Geometry samples to PNG files. Run `swift run TurtleSamples --help` for usage.
 //
 
 import Foundation
-import TurtleGeometry
+import TurtleSamplesKit
 
-let samples = Introduction.all + Procedures.all + Circles.all + Polygons.all
+func printError(_ message: String) {
+    FileHandle.standardError.write(Data("error: \(message)\n".utf8))
+}
 
-#if canImport(AppKit) || canImport(UIKit) && !os(watchOS)
-let arguments = CommandLine.arguments.dropFirst()
-let directory = URL(fileURLWithPath: arguments.first ?? "SampleOutput", isDirectory: true)
-try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-
-for sample in samples {
-    let file = directory.appendingPathComponent("\(sample.name).png")
-    guard let png = sample.drawing().pngData() else {
-        print("🐢 could not render \(sample.name)")
-        exit(1)
+func list() {
+    let width = Samples.all.map(\.name.count).max() ?? 0
+    var chapter = 0
+    for sample in Samples.all {
+        if sample.chapter != chapter {
+            chapter = sample.chapter
+            print("\(chapter == 1 ? "" : "\n")\(chapter) · \(sample.chapterTitle)")
+        }
+        let padding = String(repeating: " ", count: width - sample.name.count)
+        print("  \(sample.name)\(padding)  \(sample.summary)")
     }
-    try png.write(to: file)
-    print("🐢 \(file.path)")
 }
-#else
-for sample in samples {
-    print("🐢 \(sample.name): \(sample.drawing().lines.count) lines")
+
+func render(names: [String], options: RenderOptions) -> Int32 {
+    let samples = names.isEmpty ? Samples.all : names.compactMap(Samples.named)
+    let directory = URL(fileURLWithPath: (options.output as NSString).expandingTildeInPath, isDirectory: true)
+
+    do {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    } catch {
+        printError("Cannot create '\(directory.path)': \(error.localizedDescription)")
+        return 1
+    }
+
+    var files: [URL] = []
+    for sample in samples {
+        let file = directory.appendingPathComponent(sample.fileName)
+        guard let png = sample.draw().pngData(scale: options.scale) else {
+            printError("Cannot render '\(sample.name)'.")
+            return 1
+        }
+        do {
+            try png.write(to: file)
+        } catch {
+            printError("Cannot write '\(file.path)': \(error.localizedDescription)")
+            return 1
+        }
+        files.append(file)
+        print("🐢 \(file.path)")
+    }
+
+    if options.open {
+        #if os(macOS)
+        let open = Process()
+        open.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+        open.arguments = files.map(\.path)
+        do {
+            try open.run()
+            open.waitUntilExit()
+        } catch {
+            printError("Cannot open the images: \(error.localizedDescription)")
+            return 1
+        }
+        #else
+        printError("'--open' is only supported on macOS.")
+        #endif
+    }
+    return 0
 }
-#endif
+
+do {
+    switch try Command.parse(Array(CommandLine.arguments.dropFirst())) {
+    case .help:
+        print(Command.usage)
+    case .list:
+        list()
+    case let .render(names, options):
+        exit(render(names: names, options: options))
+    }
+} catch {
+    printError(error.description)
+    FileHandle.standardError.write(Data("\n\(Command.usage)\n".utf8))
+    exit(64) // EX_USAGE
+}

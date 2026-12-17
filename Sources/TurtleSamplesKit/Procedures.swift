@@ -1,6 +1,6 @@
 //
 //  Procedures.swift
-//  TurtleSamples
+//  TurtleSamplesKit
 //
 //  # Procedures
 //  Turtle geometry would be rather dull if it did not allow us to teach the turtle new commands. But luckily
@@ -49,17 +49,8 @@ enum Procedures {
         }
     }
 
-    static let all: [(name: String, drawing: @Sendable () -> Drawing)] = [
-        ("2-doodles", doodles),
-        ("2-rotatedDoodles", rotatedDoodles),
+    static let samples: [Sample] = [
+        Sample(name: "doodles", chapter: 2, chapterTitle: "Procedures", summary: "The doodle procedure called four times", draw: doodles),
+        Sample(name: "rotatedDoodles", chapter: 2, chapterTitle: "Procedures", summary: "Nine doodles, each rotated by 10 degrees", draw: rotatedDoodles),
     ]
 }
-
-#if canImport(Playgrounds)
-import Playgrounds
-
-#Playground("2 · Procedures") {
-    let doodles = Procedures.doodles()
-    let rotatedDoodles = Procedures.rotatedDoodles()
-}
-#endif
