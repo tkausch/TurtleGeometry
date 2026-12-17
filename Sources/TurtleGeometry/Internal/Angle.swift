@@ -9,9 +9,9 @@ import Foundation
 
 
 /// An angle can be represented in degrees or radians.
-struct Angle {
+struct Angle: Sendable {
 
-    enum Unit: String {
+    enum Unit: String, Sendable {
         case degree
         case radian
     }

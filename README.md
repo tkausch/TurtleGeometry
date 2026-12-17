@@ -1,7 +1,7 @@
 # 🐢 Geometry in Swift
 
-[![Swift](https://img.shields.io/badge/Swift-5.2-blue.svg)](https://swift.org)
-[![Xcode](https://img.shields.io/badge/Xcode-11.4-blue.svg)]()
+[![Swift](https://img.shields.io/badge/Swift-6-blue.svg)](https://swift.org)
+[![Xcode](https://img.shields.io/badge/Xcode-16+-blue.svg)]()
 [![Swift Playgrounds](https://img.shields.io/badge/Swift_Playgrounds-available-blue.svg)](https://swift.org)
 ![License](https://img.shields.io/badge/license-GPL-blue)
 
@@ -14,10 +14,12 @@ The commands and samples were implemented with reference to the book [Turtle Geo
 ## Example Usage
 
 ```swift
-// Create your own command
+import TurtleGeometry
+
+// Teach the turtle a new command
 extension Turtle {
-    func myCommand() -> Self {
-    	  // Basic Commands
+    @discardableResult
+    func doodle() -> Self {
         forward(100).right(90)
         forward(100).right(90)
         forward(50).right(90)
@@ -30,10 +32,10 @@ extension Turtle {
     }
 }
 
-// Create image with runner
-let image = TurtleRunner().run() { 🐢 in
+// Let the turtle draw on an 800 × 800 canvas, starting in the middle
+let drawing = Turtle.draw { 🐢 in
     for _ in 1...4 {
-        🐢.myCommand()
+        🐢.doodle()
     }
 }
 ```
@@ -42,34 +44,59 @@ let image = TurtleRunner().run() { 🐢 in
 
 <img src="https://github.com/tkausch/TurtleGeometry/blob/master/Docs/images/Sample.png" width="300" />
 
+### Using a drawing
 
-## Use in Playgrounds
+A `Drawing` is a plain value holding the canvas and every line the turtle drew, in order.
 
-## Open  Project in Xcode
+* `drawing.image` renders it as a `UIImage` (iOS, tvOS) or `NSImage` (macOS).
+* `drawing.pngData()` renders it as PNG data, for saving to a file.
+* `DrawingView(drawing)` shows it in SwiftUI; `DrawingView(drawing, animationDuration: 5)` lets the lines appear one by one.
+* In a playground the drawing shows up as a picture.
 
-1. Open `TurtleGeometry.xcworkspace` in Xcode.
-1. Build `TurtleGeometry-Package` scheme for iOS Simulator.
-1. Select `Playground` in project navigator.
-1. Open `Introduction.playground`in playgrounds
-2. Discover more samples in [Turtle Geometry](https://direct.mit.edu/books/book/4663/Turtle-GeometryThe-Computer-as-a-Medium-for) Book
+To change the canvas size or background, pass a canvas: `Turtle.draw(on: Canvas(size: Vec2D(400, 300), color: .white)) { … }`.
 
+`TurtleRunner().run { 🐢 in … }` still works and returns the image directly.
 
-## Integrate Library with Swift-Package-Manager
+## Samples
 
-To add a package dependency to your Xcode project, select ``File > Swift Packages > Add Package Dependency`` and enter this repository URL: `https://github.com/tkausch/TurtleGeometry` 
+The `TurtleSamples` target contains the samples from the [Turtle Geometry](https://direct.mit.edu/books/book/4663/Turtle-GeometryThe-Computer-as-a-Medium-for) book, one file per chapter: `Introduction`, `Procedures`, `Circles` and `Polygons`.
+
+### In Xcode 26 or later
+
+1. Open `Package.swift` in Xcode.
+2. Open one of the files in `Sources/TurtleSamples`.
+3. Show the canvas (Editor ▸ Canvas). The `#Playground` blocks at the end of each file run and show the drawings. Change a sample and the canvas updates.
+
+### From the terminal
+
+```sh
+swift run TurtleSamples            # writes PNGs to ./SampleOutput
+swift run TurtleSamples ~/Desktop/turtle
+```
+
+This works with the Swift toolchain alone, no Xcode needed.
+
+## Integrate Library with Swift Package Manager
+
+In Xcode select `File ▸ Add Package Dependencies…` and enter this repository URL: `https://github.com/tkausch/TurtleGeometry`
+
+Or add it to your `Package.swift`:
+
+```swift
+.package(url: "https://github.com/tkausch/TurtleGeometry", branch: "master")
+```
 
 ## Requirements
 
-* Swift 5.2 (Xcode 11.4.2)
-* iOS 13.0 or later
-
+* Swift 6 (Xcode 16 or later); Xcode 26 for the `#Playground` samples
+* iOS 13, macOS 10.15, tvOS 13 or watchOS 6 or later
+* `DrawingView` needs iOS 15, macOS 12, tvOS 15 or watchOS 8
 
 ## Remaining Work
 
 * carthage support 
 * cocoa  pods support
 * ipad playground support
-
 
 ## License
 

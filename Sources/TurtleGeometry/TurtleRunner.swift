@@ -1,158 +1,151 @@
 //
-//  TurtleImageRenderer.swift
+//  TurtleRunner.swift
 //
 //  Created by Thomas Kausch on 19.04.20.
 //
 
 import Foundation
 
-#if os (iOS)
+/// Runs turtle commands and records the turtle's trace as a `Drawing`.
+///
+/// On iOS, tvOS and macOS, `run` also renders the trace into an image (`UIImage` or `NSImage`).
+/// The origin is the top-left corner of the canvas and the y-axis points down.
+public final class TurtleRunner {
 
-import UIKit
+    /// Whether every turtle command is printed to the console.
+    public let isLogging: Bool
 
-public class TurtleRunner {
-    
     private var previousState: TurtleState?
-    
-    private var cgContext: CGContext?
-    
-    public init() {
+
+    private var lines: [Drawing.Line] = []
+
+    /// Creates a runner.
+    /// - Parameter logging: print every turtle command to the console. Defaults to `true`.
+    public init(logging: Bool = true) {
+        self.isLogging = logging
     }
-    
-    public func run(actions: (Turtle) -> Void) -> UIImage {
-        
-        let defaultSize = Vec2D(800.0,800.0)
-        
-        let canvas = Canvas(size:defaultSize)
-        let turtle = Turtle(name:"DefaultTurtle")
-        
-        turtle.state.position   = defaultSize * 0.5
-        turtle.state.pen.color  = ColorPalette.green.color
-        turtle.state.pen.width  = 2
-        turtle.state.pen.isDown = true
-        
-        return run(turtle: turtle, canvas: canvas, actions: actions)
-    }
-    
-    public  func run(turtle: Turtle, canvas: Canvas, actions: (Turtle) -> Void) -> UIImage {
-        
+
+    /// Lets `turtle` run `actions` and returns what it drew on `canvas`.
+    public func draw(turtle: Turtle, canvas: Canvas, actions: (Turtle) -> Void) -> Drawing {
         turtle.delegate = self
         previousState = turtle.state
-        
-        let renderer = UIGraphicsImageRenderer(size: canvas.cgSize)
-        let image = renderer.image { (context) in
-            self.cgContext = context.cgContext
-            print("\n🐢 START DRAWING")
-            actions(turtle)
+        lines = []
+        defer {
+            turtle.delegate = nil
+            previousState = nil
+            lines = []
         }
-        return image
-        
+
+        log("\n🐢 START DRAWING")
+        actions(turtle)
+        return Drawing(canvas: canvas, lines: lines)
+    }
+
+    #if canImport(UIKit) && !os(watchOS) || canImport(AppKit)
+
+    /// Lets a new turtle in the middle of an 800 × 800 canvas run `actions` and returns the image it drew.
+    public func run(actions: (Turtle) -> Void) -> TurtleImage {
+        let turtle = Turtle(name: "DefaultTurtle")
+        let canvas = Canvas.standard
+        turtle.state.position = canvas.center
+        turtle.state.pen.color = ColorPalette.green.color
+        turtle.state.pen.width = 2
+        turtle.state.pen.isDown = true
+        return run(turtle: turtle, canvas: canvas, actions: actions)
+    }
+
+    /// Lets `turtle` run `actions` and returns the image it drew on `canvas`.
+    public func run(turtle: Turtle, canvas: Canvas, actions: (Turtle) -> Void) -> TurtleImage {
+        draw(turtle: turtle, canvas: canvas, actions: actions).image
+    }
+
+    #endif
+
+    private func log(_ message: @autoclosure () -> String) {
+        if isLogging {
+            print(message())
+        }
     }
 }
 
 extension TurtleRunner : TurtleDelegate {
     
     func turtle(_ turtle: Turtle, didGoto aPoint: Vec2D) {
-        print("🐢 GOTO\(aPoint)")
-        cgContext?.move(to: CGPoint(x: aPoint.x, y: aPoint.y))
+        log("🐢 GOTO\(aPoint)")
         previousState = turtle.state
     }
     
     func turtle(_ turtle: Turtle, didForward distance: Double) {
-        print("🐢 FORWARD(\(distance))")
-        if let previousState = previousState, turtle.state.pen.isDown {
-            let currentState = turtle.state
-            drawLine(from: previousState.position,
-                     to: currentState.position,
-                     color: currentState.pen.color,
-                     width: currentState.pen.width)
-        }
-        previousState = turtle.state
+        log("🐢 FORWARD(\(distance))")
+        drawMove(of: turtle)
     }
     
     func turtle(_ turtle: Turtle, didBackward distance: Double) {
-        print("🐢 BACKWARD(\(distance))")
-        if let previousState = previousState, turtle.state.pen.isDown {
-            let currentState = turtle.state
-            drawLine(from: previousState.position,
-                     to: currentState.position,
-                     color: currentState.pen.color,
-                     width: currentState.pen.width)
-        }
-        previousState = turtle.state
+        log("🐢 BACKWARD(\(distance))")
+        drawMove(of: turtle)
     }
     
     
     func turtle(_ turtle: Turtle, didPenDown: Bool) {
-        print("🐢 PEN\(didPenDown ? "DOWN":"UP")")
+        log("🐢 PEN\(didPenDown ? "DOWN":"UP")")
         previousState = turtle.state
     }
     
     func turtle(_ turtle: Turtle, didChangePenColor aColor: Color) {
-        print("🐢 PENCOLOR(\(aColor))")
+        log("🐢 PENCOLOR(\(aColor))")
         previousState = turtle.state
     }
     
     func turtle(_ turtle: Turtle, didChangePenWidth aWidth: Int) {
-        print("🐢 PENWIDTH(\(aWidth))")
+        log("🐢 PENWIDTH(\(aWidth))")
         previousState = turtle.state
     }
     
     func turtle(_ turtle: Turtle, didTurnRight aAngle: Double) {
-        print("🐢 RIGHT(\(aAngle))")
+        log("🐢 RIGHT(\(aAngle))")
         previousState = turtle.state
     }
     
     func turtle(_ turtle: Turtle, didTurnLeft aAngle: Double) {
-        print("🐢 LEFT(\(aAngle))")
+        log("🐢 LEFT(\(aAngle))")
         previousState = turtle.state
     }
     
     func turtle(_ turtle: Turtle, didTurnRightRND aAngle: Double) {
-        print("🐢 RIGHTRND(\(aAngle))")
+        log("🐢 RIGHTRND(\(aAngle))")
         previousState = turtle.state
     }
     
     func turtle(_ turtle: Turtle, didTurnLeftRND aAngle: Double) {
-        print("🐢 LEFTRND(\(aAngle))")
+        log("🐢 LEFTRND(\(aAngle))")
         previousState = turtle.state
     }
     
     func turtle(_ turtle: Turtle, didForwardRND distance: Double) {
-        print("🐢 FORWARDRND(\(distance))")
-        previousState = turtle.state
+        log("🐢 FORWARDRND(\(distance))")
+        drawMove(of: turtle)
     }
     
     func turtle(_ turtle: Turtle, didBackwardRND distance: Double) {
-        print("🐢 FORWARDRND(\(distance))")
+        log("🐢 BACKWARDRND(\(distance))")
+        drawMove(of: turtle)
+    }
+    
+    
+    /// Draws a line from the previous to the current turtle position if the pen is down.
+    private func drawMove(of turtle: Turtle) {
+        if let previousState = previousState, turtle.state.pen.isDown {
+            let currentState = turtle.state
+            drawLine(from: previousState.position,
+                     to: currentState.position,
+                     color: currentState.pen.color,
+                     width: currentState.pen.width)
+        }
         previousState = turtle.state
     }
-    
-    
+
     private func drawLine(from: Vec2D, to: Vec2D, color: Color, width: Int) {
-        // set color and line width
-        cgContext?.setStrokeColor(color.cgColor)
-        cgContext?.setLineWidth(CGFloat(width))
-        // add Path
-        cgContext?.beginPath()
-        cgContext?.move(to: CGPoint(x: from.x, y: from.y))
-        cgContext?.addLine(to: CGPoint(x: to.x, y: to.y))
-        cgContext?.drawPath(using: .stroke)
+        lines.append(Drawing.Line(from: from, to: to, color: color, width: width))
     }
-    
+
 }
-
-extension Canvas {
-    var cgSize: CGSize {
-        return CGSize(width: self.size.x, height: self.size.y)
-    }
-}
-
-extension Color {
-    var cgColor : CGColor {
-        return UIColor(red: CGFloat(r) / 255.0, green: CGFloat(Float(g) / 255.0), blue: CGFloat(b) / 255.0, alpha: 1.0).cgColor
-    }
-}
-
-
-#endif

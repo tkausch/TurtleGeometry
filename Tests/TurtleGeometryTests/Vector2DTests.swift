@@ -1,72 +1,66 @@
 //
-//  File.swift
-//  
+//  Vector2DTests.swift
+//
 //
 //  Created by Thomas Kausch on 17.04.20.
 //
-import Foundation
-
-import XCTest
+import Testing
 @testable import TurtleGeometry
 
-final class Vector2DTests: XCTestCase {
+struct Vector2DTests {
 
-    func testInitializer() {
+    @Test func initializer() {
         let x = 179836.0
         let y = 899087.4
-        
-        let vec = Vec2D(x,y)
-        
-        XCTAssertTrue(vec.x == x && vec.y == y)
+
+        let vec = Vec2D(x, y)
+
+        #expect(vec.x == x && vec.y == y)
     }
-    
-    func testVectorAddition() {
+
+    @Test func vectorAddition() {
         let a = randomVec2D()
         let b = randomVec2D()
         let c = Vec2D(a.x + b.x, a.y + b.y)
-        
-        XCTAssertTrue(a + b == c)
-        XCTAssertTrue(b + a == c)
+
+        #expect(a + b == c)
+        #expect(b + a == c)
     }
-    
-    func testVectorSubtraction() {
+
+    @Test func vectorSubtraction() {
         let a = randomVec2D()
         let b = randomVec2D()
         let c = Vec2D(a.x - b.x, a.y - b.y)
-        
-        XCTAssertTrue(a - b == c)
+
+        #expect(a - b == c)
     }
 
-    func testVectorProduct() {
+    @Test func vectorProduct() {
         let a = randomVec2D()
         let b = randomVec2D()
         let c = a.x * b.x + a.y * b.y
-        
-        XCTAssertTrue(a * b == c)
-        XCTAssertTrue(a * b == c)
+
+        #expect(a * b == c)
     }
-    
-    func testScalarVectorProduct() {
+
+    @Test func scalarVectorProduct() {
         let a = Double.random(in: -1000...1000)
         let b = randomVec2D()
         let c = Vec2D(a * b.x, a * b.y)
-        
-        XCTAssertTrue(a * b == c)
-        XCTAssertTrue(b * a == c)
-        
+
+        #expect(a * b == c)
+        #expect(b * a == c)
     }
-    
-    func testVectorAbs() {
+
+    @Test func vectorAbs() {
         let vec = randomVec2D()
-        let r =  (vec.x * vec.x + vec.y * vec.y).squareRoot()
-        
-        XCTAssertTrue( abs(vec) == r)
+        let r = (vec.x * vec.x + vec.y * vec.y).squareRoot()
+
+        #expect(abs(vec) == r)
     }
-    
+
     private func randomVec2D() -> Vec2D {
-        let x = Double.random(in: -1000...1000)
-        let y = Double.random(in: -1000...1000)
-        return  Vec2D(x,y)
+        Vec2D(Double.random(in: -1000...1000), Double.random(in: -1000...1000))
     }
 
 }

@@ -8,7 +8,7 @@
 import Foundation
 
 /// Two dimensional Vector
-public struct Vec2D: Equatable, CustomStringConvertible {
+public struct Vec2D: Equatable, Sendable, CustomStringConvertible {
         
     public let x: Double
     public let y: Double

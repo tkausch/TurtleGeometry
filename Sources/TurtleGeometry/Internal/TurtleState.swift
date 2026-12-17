@@ -8,7 +8,7 @@
 import Foundation
 
 /// The Turtle's internal state.
-struct TurtleState {
+struct TurtleState: Sendable {
     
     /// The turtle's  position in x,y cartesian coordinates
     var position: Vec2D = .origin

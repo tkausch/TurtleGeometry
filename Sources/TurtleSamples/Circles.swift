@@ -1,0 +1,126 @@
+//
+//  Circles.swift
+//  TurtleSamples
+//
+//  # Circles
+//  After all these straight line drawings, it is natural to ask whether the turtle can also draw curves -
+//  circles, for example. One easy way to do this is to make the turtle go `forward` a little bit and then
+//  turn `right` a little bit, and repeat this over and over. When we study the mathematics of turtle
+//  geometry, we'll see that the turtle circle closes precisely when the turtle has turned through 360
+//  degrees. So if we generate the circle in chunks of `forward(1)`, `right(1)`, the circle will close after
+//  precisely 360 chunks.
+//
+//  The circle program actually draws regular "360-gons", of course, rather than "real" circles, but for the
+//  purpose of making drawings on the display screen this difference is irrelevant - a screen consists of a
+//  matrix of pixels.
+//
+
+import TurtleGeometry
+
+/// If we repeat the basic chunk fewer than 360 times, we get circular arcs. For instance, 180 repetitions
+/// give a semicircle, and 60 repetitions give a 60 degree arc. The following procedures draw left and right
+/// arcs of `angle` degrees on a circle with the given `radius`. Each step moves one 360th of the
+/// circumference and turns one degree.
+extension Turtle {
+    @discardableResult
+    func arcRight(_ radius: Double, _ angle: Double) -> Self {
+        let step = (radius * 2 * .pi) / 360
+        for _ in 1...Int(angle) {
+            forward(step)
+            right(1)
+        }
+        return self
+    }
+
+    @discardableResult
+    func arcLeft(_ radius: Double, _ angle: Double) -> Self {
+        let step = (radius * 2 * .pi) / 360
+        for _ in 1...Int(angle) {
+            forward(step)
+            left(1)
+        }
+        return self
+    }
+
+    @discardableResult
+    func petal(_ size: Double) -> Self {
+        arcRight(size, 60)
+        right(120)
+        arcRight(size, 60)
+        right(120)
+        return self
+    }
+
+    @discardableResult
+    func ray(_ size: Double) -> Self {
+        for _ in 1...2 {
+            arcRight(size, 90)
+            arcLeft(size, 90)
+        }
+        return self
+    }
+}
+
+enum Circles {
+
+    /// A circle made of 360 chunks of `forward(1)`, `right(1)`.
+    static func circle() -> Drawing {
+        Turtle.draw { 🐢 in
+            for _ in 1...360 {
+                🐢.forward(1)
+                🐢.right(1)
+            }
+        }
+    }
+
+    /// Nine full circles, each rotated by 40 degrees.
+    static func circles() -> Drawing {
+        Turtle.draw { 🐢 in
+            🐢.penColor(ColorPalette.lightBlue.color)
+            for _ in 1...9 {
+                🐢.arcRight(100, 360)
+                🐢.right(40)
+            }
+        }
+    }
+
+    /// Using the `arcLeft` and `arcRight` procedures we can draw flower-like pictures.
+    static func flower() -> Drawing {
+        Turtle.draw { 🐢 in
+            for _ in 1...6 {
+                🐢.petal(150)
+                🐢.right(60)
+            }
+        }
+    }
+
+    /// Another shape using arcs looks like a sun.
+    static func sun() -> Drawing {
+        Turtle.draw { 🐢 in
+            🐢.goto(600, 200)
+            🐢.penColor(ColorPalette.yellow.color)
+            for _ in 1...9 {
+                🐢.ray(30)
+                🐢.right(160)
+            }
+        }
+    }
+
+    static let all: [(name: String, drawing: @Sendable () -> Drawing)] = [
+        ("3-circle", circle),
+        ("3-circles", circles),
+        ("3-flower", flower),
+        ("3-sun", sun),
+    ]
+}
+
+#if canImport(Playgrounds)
+import Playgrounds
+
+#Playground("3 · Circles") {
+    let circle = Circles.circle()
+    let circles = Circles.circles()
+    let flower = Circles.flower()
+    let sun = Circles.sun()
+}
+#endif

@@ -1,4 +1,4 @@
-// swift-tools-version:5.2
+// swift-tools-version:6.0
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -6,28 +6,25 @@ import PackageDescription
 let package = Package(
     name: "TurtleGeometry",
     platforms: [
-         // Add support for all platforms starting from a specific version.
-         .macOS(.v10_15),
-         .iOS(.v11),
-         .watchOS(.v5),
-         .tvOS(.v11)
-     ],
+        .macOS(.v10_15),
+        .iOS(.v13),
+        .watchOS(.v6),
+        .tvOS(.v13)
+    ],
     products: [
-        // Products define the executables and libraries produced by a package, and make them visible to other packages.
         .library(
             name: "TurtleGeometry",
             targets: ["TurtleGeometry"]),
     ],
-    dependencies: [
-        // Dependencies declare other packages that this package depends on.
-        // .package(url: /* package url */, from: "1.0.0"),
-    ],
     targets: [
         .target(
-            name: "TurtleGeometry",
-            dependencies: []),
+            name: "TurtleGeometry"),
+        .executableTarget(
+            name: "TurtleSamples",
+            dependencies: ["TurtleGeometry"]),
         .testTarget(
             name: "TurtleGeometryTests",
             dependencies: ["TurtleGeometry"]),
-    ]
+    ],
+    swiftLanguageModes: [.v6]
 )

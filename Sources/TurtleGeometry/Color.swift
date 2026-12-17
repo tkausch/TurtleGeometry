@@ -8,7 +8,7 @@
 import Foundation
 
 /// Internal representation of colors
-public struct Color: CustomStringConvertible, Equatable {
+public struct Color: CustomStringConvertible, Equatable, Sendable {
 
     public let r: UInt8
     public let g: UInt8
@@ -30,18 +30,17 @@ public struct Color: CustomStringConvertible, Equatable {
             return nil
         }
         
-        let scanner = Scanner(string: hex)
-        var color: UInt64 = 0
-        
-        if scanner.scanHexInt64(&color) {
-            let red = UInt8((color & 0xFF0000) >> 16)
-            let green = UInt8((color & 0x00FF00) >> 8)
-            let blue = UInt8((color & 0x0000FF) >> 0)
-            self.init(red: red, green: green,blue: blue, name: name ?? hex)
-        } else {
+        let digits = hex.hasPrefix("0x") ? hex.dropFirst(2) : Substring(hex)
+
+        guard digits.allSatisfy(\.isHexDigit), let color = UInt32(digits, radix: 16) else {
             return nil
         }
-        
+
+        let red = UInt8((color & 0xFF0000) >> 16)
+        let green = UInt8((color & 0x00FF00) >> 8)
+        let blue = UInt8(color & 0x0000FF)
+        self.init(red: red, green: green, blue: blue, name: name ?? hex)
+
     }
     
     

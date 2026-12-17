@@ -1,32 +1,33 @@
 //
-//  File.swift
-//  
+//  AngleTests.swift
+//
 //
 //  Created by Thomas Kausch on 17.04.20.
 //
-import XCTest
+import Foundation
+import Testing
 @testable import TurtleGeometry
 
-final class AngleTests: XCTestCase {
-    
-    func testInitializerDegree() {
+struct AngleTests {
+
+    @Test func initializerDegree() {
         let value = Double.random(in: 5...360)
         let angle = Angle(value)
-        
-        XCTAssertTrue(angle.value == value)
-        XCTAssertTrue(angle.unit == .degree)
-        XCTAssertTrue(angle.degree == value)
-        XCTAssertTrue(angle.radian == value * (.pi / 180) )
+
+        #expect(angle.value == value)
+        #expect(angle.unit == .degree)
+        #expect(angle.degree == value)
+        #expect(angle.radian == value * (.pi / 180))
     }
-    
-    func testInitializerRadian() {
+
+    @Test func initializerRadian() {
         let value = Double.random(in: 0...(2 * .pi))
         let angle = Angle(value, unit: .radian)
-        
-        XCTAssertTrue(angle.value == value)
-        XCTAssertTrue(angle.unit == .radian)
-        XCTAssertTrue(angle.radian == value)
-        XCTAssertTrue((angle.degree -  (value / .pi * 180)) < Double.ulpOfOne )
+
+        #expect(angle.value == value)
+        #expect(angle.unit == .radian)
+        #expect(angle.radian == value)
+        #expect(Swift.abs(angle.degree - (value / .pi * 180)) < 1e-9)
     }
-    
+
 }

@@ -1,27 +1,21 @@
 //
-//  File.swift
-//  
+//  ColorPaletteTests.swift
+//
 //
 //  Created by Thomas Kausch on 17.04.20.
 //
-import XCTest
+import Testing
 @testable import TurtleGeometry
 
-final class ColorPaletteTests: XCTestCase {
-    
-    func testColorPaletteIsValid() {
-        let allColors = ColorPalette.allCases
-        for color in allColors {
-            XCTAssertNotNil(color)
-        }
-    }
-    
-    func testSomeColors() {
-        let red = Color(hex: "F44336")
-        let lime = Color(hex: "CDDC39")
+struct ColorPaletteTests {
 
-        XCTAssertTrue(red == ColorPalette.red.color)
-        XCTAssertTrue(lime == ColorPalette.lime.color)
-        
+    @Test(arguments: ColorPalette.allCases)
+    func colorPaletteIsValid(_ palette: ColorPalette) {
+        #expect(palette.color.name == palette.rawValue)
+    }
+
+    @Test func someColors() {
+        #expect(Color(hex: "F44336") == ColorPalette.red.color)
+        #expect(Color(hex: "CDDC39") == ColorPalette.lime.color)
     }
 }

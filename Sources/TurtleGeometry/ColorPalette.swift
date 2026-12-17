@@ -8,7 +8,7 @@
 import Foundation
 
 /// The color palette available for turtle graphics
-public enum ColorPalette: String, CaseIterable {
+public enum ColorPalette: String, CaseIterable, Sendable {
 
     case black
     case white

@@ -1,10 +1,10 @@
-//: A UIKit based Playground for presenting user interface
 import TurtleGeometry
 
 
 //: # Procedures
-//: Turtle geometry would be rather dull if it did not allow us to teach the turtle new commands. But luckily all we have to do to teach the turtle a new trick is to give it a list of commands it already knows. For this we are `extension` language feature to add a method to the `turtle`. For example here's how define a method `doodle` to draw the above figure. Then we can call the method `doodle` four times.
+//: Turtle geometry would be rather dull if it did not allow us to teach the turtle new commands. But luckily all we have to do to teach the turtle a new trick is to give it a list of commands it already knows. For this we use the `extension` language feature to add a method to the `turtle`. For example here's how to define a method `doodle` to draw the above figure. Then we can call the method `doodle` four times.
 extension Turtle {
+    @discardableResult
     func doodle() -> Self {
         forward(100).right(90)
         forward(100).right(90)

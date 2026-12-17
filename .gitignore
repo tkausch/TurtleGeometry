@@ -65,3 +65,6 @@ playground.xcworkspace
 # Carthage/Checkouts
 
 Carthage/Build/
+
+# Output of `swift run TurtleSamples`
+SampleOutput/

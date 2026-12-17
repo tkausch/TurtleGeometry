@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Pen {
+struct Pen: Sendable {
     
     /// The  pen drawing mode
     var isDown = true
