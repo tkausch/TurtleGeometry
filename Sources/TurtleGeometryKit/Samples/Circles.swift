@@ -1,6 +1,6 @@
 //
 //  Circles.swift
-//  TurtleSamplesKit
+//  TurtleGeometryKit
 //
 //  # Circles
 //  After all these straight line drawings, it is natural to ask whether the turtle can also draw curves -
@@ -15,7 +15,6 @@
 //  matrix of pixels.
 //
 
-import TurtleGeometry
 
 /// If we repeat the basic chunk fewer than 360 times, we get circular arcs. For instance, 180 repetitions
 /// give a semicircle, and 60 repetitions give a 60 degree arc. The following procedures draw left and right

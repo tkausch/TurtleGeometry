@@ -1,6 +1,6 @@
 //
 //  Procedures.swift
-//  TurtleSamplesKit
+//  TurtleGeometryKit
 //
 //  # Procedures
 //  Turtle geometry would be rather dull if it did not allow us to teach the turtle new commands. But luckily
@@ -9,7 +9,6 @@
 //  define a method `doodle` that draws the figure from the introduction.
 //
 
-import TurtleGeometry
 
 extension Turtle {
     @discardableResult

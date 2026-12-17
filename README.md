@@ -13,7 +13,7 @@ The commands and samples were implemented with reference to the book [Turtle Geo
 ## Example Usage
 
 ```swift
-import TurtleGeometry
+import TurtleGeometryKit
 
 // Teach the turtle a new command
 extension Turtle {
@@ -74,7 +74,7 @@ swift run TurtleSamples --help
 | `--scale <n>` | Pixel scale from 1 to 8, default 2 (1600 × 1600 pixels) |
 | `--open` | Open the images when done (macOS) |
 
-The samples live in `Sources/TurtleSamplesKit`, one file per chapter: `Introduction`, `Procedures`, `Circles` and `Polygons`. To add a sample, write a function returning a `Drawing` and add it to the chapter's `samples` list.
+The samples are part of the library, in `Sources/TurtleGeometryKit/Samples`, one file per chapter: `Introduction`, `Procedures`, `Circles` and `Polygons`. Apps using the library can show them too: `Samples.all` lists every sample, and `Samples.named("flower")?.draw()` returns its `Drawing`. To add a sample, write a function returning a `Drawing` and add it to the chapter's `samples` list.
 
 ## Integrate Library with Swift Package Manager
 
@@ -84,6 +84,12 @@ Or add it to your `Package.swift`:
 
 ```swift
 .package(url: "https://github.com/tkausch/TurtleGeometry", branch: "master")
+```
+
+and add the library to your target:
+
+```swift
+.product(name: "TurtleGeometryKit", package: "TurtleGeometry")
 ```
 
 ## Requirements

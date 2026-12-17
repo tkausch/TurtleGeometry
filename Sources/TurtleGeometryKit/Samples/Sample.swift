@@ -1,9 +1,8 @@
 //
 //  Sample.swift
-//  TurtleSamplesKit
+//  TurtleGeometryKit
 //
 
-import TurtleGeometry
 
 /// One sample drawing from the Turtle Geometry book.
 public struct Sample: Sendable {

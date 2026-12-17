@@ -1,6 +1,6 @@
 //
 //  Polygons.swift
-//  TurtleSamplesKit
+//  TurtleGeometryKit
 //
 //  # Polygons
 //  Here is one of the simplest figures to draw: go `forward` some fixed amount, turn `right` some fixed
@@ -11,7 +11,6 @@
 //  drawing each figure only once, `polygon` makes the turtle retrace the same path over and over.
 //
 
-import TurtleGeometry
 
 extension Turtle {
     @discardableResult

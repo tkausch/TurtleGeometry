@@ -3,7 +3,7 @@
 //  TurtleSamplesTests
 //
 import Testing
-@testable import TurtleSamplesKit
+@testable import TurtleSamples
 
 struct CommandTests {
 

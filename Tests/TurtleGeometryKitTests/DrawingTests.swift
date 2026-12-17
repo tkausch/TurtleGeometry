@@ -6,7 +6,7 @@
 //
 import Foundation
 import Testing
-@testable import TurtleGeometry
+@testable import TurtleGeometryKit
 
 struct DrawingTests {
 

@@ -1,6 +1,6 @@
 //
 //  Introduction.swift
-//  TurtleSamplesKit
+//  TurtleGeometryKit
 //
 //  # Introduction to Turtle Geometry
 //
@@ -20,7 +20,6 @@
 //  the turtle draws lines.
 //
 
-import TurtleGeometry
 
 enum Introduction {
 

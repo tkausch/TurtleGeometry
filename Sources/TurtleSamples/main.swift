@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import TurtleSamplesKit
+import TurtleGeometryKit
 
 func printError(_ message: String) {
     FileHandle.standardError.write(Data("error: \(message)\n".utf8))

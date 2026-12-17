@@ -67,7 +67,7 @@ public struct DrawingView: View {
     }
 }
 
-extension TurtleGeometry.Color {
+extension TurtleGeometryKit.Color {
     @available(iOS 15, macOS 12, tvOS 15, watchOS 8, *)
     var swiftUIColor: SwiftUI.Color {
         SwiftUI.Color(.sRGB, red: Double(r) / 255, green: Double(g) / 255, blue: Double(b) / 255)

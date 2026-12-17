@@ -5,7 +5,7 @@
 //  Created by Thomas Kausch on 17.04.20.
 //
 import Testing
-@testable import TurtleGeometry
+@testable import TurtleGeometryKit
 
 struct ColorTests {
 

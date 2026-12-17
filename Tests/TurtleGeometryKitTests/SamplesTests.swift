@@ -1,10 +1,9 @@
 //
 //  SamplesTests.swift
-//  TurtleSamplesTests
+//  TurtleGeometryKitTests
 //
 import Testing
-import TurtleGeometry
-@testable import TurtleSamplesKit
+@testable import TurtleGeometryKit
 
 struct SamplesTests {
 

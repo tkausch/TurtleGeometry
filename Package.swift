@@ -4,7 +4,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "TurtleGeometry",
+    name: "TurtleGeometryKit",
     platforms: [
         .macOS(.v10_15),
         .iOS(.v13),
@@ -13,24 +13,21 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "TurtleGeometry",
-            targets: ["TurtleGeometry"]),
+            name: "TurtleGeometryKit",
+            targets: ["TurtleGeometryKit"]),
     ],
     targets: [
         .target(
-            name: "TurtleGeometry"),
-        .target(
-            name: "TurtleSamplesKit",
-            dependencies: ["TurtleGeometry"]),
+            name: "TurtleGeometryKit"),
         .executableTarget(
             name: "TurtleSamples",
-            dependencies: ["TurtleSamplesKit"]),
+            dependencies: ["TurtleGeometryKit"]),
         .testTarget(
-            name: "TurtleGeometryTests",
-            dependencies: ["TurtleGeometry"]),
+            name: "TurtleGeometryKitTests",
+            dependencies: ["TurtleGeometryKit"]),
         .testTarget(
             name: "TurtleSamplesTests",
-            dependencies: ["TurtleSamplesKit", "TurtleGeometry"]),
+            dependencies: ["TurtleSamples"]),
     ],
     swiftLanguageModes: [.v6]
 )

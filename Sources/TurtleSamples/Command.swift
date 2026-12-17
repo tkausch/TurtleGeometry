@@ -1,7 +1,9 @@
 //
 //  Command.swift
-//  TurtleSamplesKit
+//  TurtleSamples
 //
+
+import TurtleGeometryKit
 
 /// What `TurtleSamples` was asked to do.
 public enum Command: Equatable, Sendable {
