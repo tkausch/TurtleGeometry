@@ -11,6 +11,7 @@
 
 
 extension Turtle {
+    /// Draws the figure from the introduction.
     @discardableResult
     func doodle() -> Self {
         forward(100).right(90)
@@ -48,8 +49,8 @@ enum Procedures {
         }
     }
 
-    static let samples: [Sample] = [
-        Sample(name: "doodles", chapter: 2, chapterTitle: "Procedures", summary: "The doodle procedure called four times", draw: doodles),
-        Sample(name: "rotatedDoodles", chapter: 2, chapterTitle: "Procedures", summary: "Nine doodles, each rotated by 10 degrees", draw: rotatedDoodles),
+    static let shapes: [Shapes.Shape] = [
+        Shapes.Shape(name: "doodles", chapter: 2, chapterTitle: "Procedures", summary: "The doodle procedure called four times", draw: doodles),
+        Shapes.Shape(name: "rotatedDoodles", chapter: 2, chapterTitle: "Procedures", summary: "Nine doodles, each rotated by 10 degrees", draw: rotatedDoodles),
     ]
 }

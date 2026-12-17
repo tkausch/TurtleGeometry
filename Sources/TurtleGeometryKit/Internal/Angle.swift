@@ -8,27 +8,34 @@
 import Foundation
 
 
-/// An angle can be represented in degrees or radians.
+/// An angle in degrees or radians, convertible to either unit.
 struct Angle: Sendable {
 
+    /// The unit an angle's value is given in.
     enum Unit: String, Sendable {
         case degree
         case radian
     }
 
-    /// The angle value in degrees or radians
+    /// The angle value, in `unit`.
     let value: Double
-    
-    /// The unit of the angle
+
+    /// The unit of `value`.
     let unit: Unit
-    
+
+    /// An angle of zero degrees.
     static let zero = Angle(0)
 
+    /// Creates an angle.
+    /// - Parameters:
+    ///   - value: the size of the angle.
+    ///   - unit: the unit of `value`. Defaults to degrees.
     init(_ value: Double, unit: Unit = .degree) {
         self.value = value
         self.unit = unit
     }
 
+    /// The angle in degrees.
     var degree: Double  {
         switch unit {
             case .degree: return value
@@ -36,6 +43,7 @@ struct Angle: Sendable {
         }
     }
 
+    /// The angle in radians.
     var radian: Double  {
         switch unit {
             case .degree: return value * (.pi / 180.0)

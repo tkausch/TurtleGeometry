@@ -15,11 +15,20 @@ public struct Drawing: Sendable, Equatable {
 
     /// One straight line drawn by the turtle's pen.
     public struct Line: Sendable, Equatable {
+
+        /// Where the line starts, in canvas coordinates.
         public let from: Vec2D
+
+        /// Where the line ends, in canvas coordinates.
         public let to: Vec2D
+
+        /// The pen color when the line was drawn.
         public let color: Color
+
+        /// The pen width in points when the line was drawn.
         public let width: Int
 
+        /// Creates a line.
         public init(from: Vec2D, to: Vec2D, color: Color, width: Int) {
             self.from = from
             self.to = to
@@ -34,6 +43,7 @@ public struct Drawing: Sendable, Equatable {
     /// The lines in the order the turtle drew them.
     public let lines: [Line]
 
+    /// Creates a drawing from lines, for example to build one without a turtle.
     public init(canvas: Canvas, lines: [Line]) {
         self.canvas = canvas
         self.lines = lines

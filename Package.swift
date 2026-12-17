@@ -16,18 +16,24 @@ let package = Package(
             name: "TurtleGeometryKit",
             targets: ["TurtleGeometryKit"]),
     ],
+    dependencies: [
+        .package(url: "https://github.com/apple/swift-argument-parser", from: "1.8.0"),
+    ],
     targets: [
         .target(
             name: "TurtleGeometryKit"),
         .executableTarget(
-            name: "TurtleSamples",
-            dependencies: ["TurtleGeometryKit"]),
+            name: "TurtleShapes",
+            dependencies: [
+                "TurtleGeometryKit",
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+            ]),
         .testTarget(
             name: "TurtleGeometryKitTests",
             dependencies: ["TurtleGeometryKit"]),
         .testTarget(
-            name: "TurtleSamplesTests",
-            dependencies: ["TurtleSamples"]),
+            name: "TurtleShapesTests",
+            dependencies: ["TurtleShapes"]),
     ],
     swiftLanguageModes: [.v6]
 )

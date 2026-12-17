@@ -56,25 +56,25 @@ To change the canvas size or background, pass a canvas: `Turtle.draw(on: Canvas(
 
 `TurtleRunner().run { 🐢 in … }` still works and returns the image directly.
 
-## Samples
+## Shapes
 
-The `TurtleSamples` command line tool renders the samples from the [Turtle Geometry](https://direct.mit.edu/books/book/4663/Turtle-GeometryThe-Computer-as-a-Medium-for) book to PNG files. It needs only the Swift toolchain, no Xcode.
+The `TurtleShapes` command line tool renders the shapes from the [Turtle Geometry](https://direct.mit.edu/books/book/4663/Turtle-GeometryThe-Computer-as-a-Medium-for) book to PNG files. It needs only the Swift toolchain, no Xcode.
 
 ```sh
-swift run TurtleSamples                        # all samples to ./SampleOutput
-swift run TurtleSamples list                   # list the samples
-swift run TurtleSamples render flower sun --open
-swift run TurtleSamples -o ~/Desktop/turtle --scale 1
-swift run TurtleSamples --help
+swift run TurtleShapes                         # all shapes to ./ShapeOutput
+swift run TurtleShapes list                    # list the shapes
+swift run TurtleShapes render flower sun --open
+swift run TurtleShapes -o ~/Desktop/turtle --scale 1
+swift run TurtleShapes --help
 ```
 
 | Option | Meaning |
 | --- | --- |
-| `-o`, `--output <dir>` | Output directory, `SampleOutput` by default |
+| `-o`, `--output <dir>` | Output directory, `ShapeOutput` by default |
 | `--scale <n>` | Pixel scale from 1 to 8, default 2 (1600 × 1600 pixels) |
 | `--open` | Open the images when done (macOS) |
 
-The samples are part of the library, in `Sources/TurtleGeometryKit/Samples`, one file per chapter: `Introduction`, `Procedures`, `Circles` and `Polygons`. Apps using the library can show them too: `Samples.all` lists every sample, and `Samples.named("flower")?.draw()` returns its `Drawing`. To add a sample, write a function returning a `Drawing` and add it to the chapter's `samples` list.
+The shapes are part of the library, in `Sources/TurtleGeometryKit/Shapes`, one file per chapter: `Introduction`, `Procedures`, `Circles` and `Polygons`. Apps using the library can show them too: `Shapes.all` lists every shape, and `Shapes.named("flower")?.draw()` returns its `Drawing`. To add a shape, write a function returning a `Drawing` and add it to the chapter's `shapes` list.
 
 ## Integrate Library with Swift Package Manager
 

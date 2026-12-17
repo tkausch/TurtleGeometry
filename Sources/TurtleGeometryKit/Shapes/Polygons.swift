@@ -13,6 +13,7 @@
 
 
 extension Turtle {
+    /// Goes `forward(side)` and turns `right(angle)`, 100 times over, retracing the figure once it closes.
     @discardableResult
     func polygon(side: Double, angle: Double) -> Self {
         for _ in 1...100 {
@@ -43,8 +44,8 @@ enum Polygons {
         }
     }
 
-    static let samples: [Sample] = [
-        Sample(name: "hexagon", chapter: 4, chapterTitle: "Polygons", summary: "A polygon turning 60 degrees", draw: hexagon),
-        Sample(name: "star", chapter: 4, chapterTitle: "Polygons", summary: "A polygon turning 144 degrees", draw: star),
+    static let shapes: [Shapes.Shape] = [
+        Shapes.Shape(name: "hexagon", chapter: 4, chapterTitle: "Polygons", summary: "A polygon turning 60 degrees", draw: hexagon),
+        Shapes.Shape(name: "star", chapter: 4, chapterTitle: "Polygons", summary: "A polygon turning 144 degrees", draw: star),
     ]
 }

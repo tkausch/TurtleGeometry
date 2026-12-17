@@ -21,6 +21,7 @@
 /// arcs of `angle` degrees on a circle with the given `radius`. Each step moves one 360th of the
 /// circumference and turns one degree.
 extension Turtle {
+    /// Draws an arc of `angle` degrees, curving clockwise, on a circle with the given `radius`.
     @discardableResult
     func arcRight(_ radius: Double, _ angle: Double) -> Self {
         let step = (radius * 2 * .pi) / 360
@@ -31,6 +32,7 @@ extension Turtle {
         return self
     }
 
+    /// Draws an arc of `angle` degrees, curving counterclockwise, on a circle with the given `radius`.
     @discardableResult
     func arcLeft(_ radius: Double, _ angle: Double) -> Self {
         let step = (radius * 2 * .pi) / 360
@@ -41,6 +43,8 @@ extension Turtle {
         return self
     }
 
+    /// Draws a petal from two 60 degree arcs of radius `size`; the turtle ends where it started,
+    /// facing the same way.
     @discardableResult
     func petal(_ size: Double) -> Self {
         arcRight(size, 60)
@@ -50,6 +54,7 @@ extension Turtle {
         return self
     }
 
+    /// Draws a wavy ray from four quarter arcs of radius `size`, alternating right and left.
     @discardableResult
     func ray(_ size: Double) -> Self {
         for _ in 1...2 {
@@ -105,10 +110,10 @@ enum Circles {
         }
     }
 
-    static let samples: [Sample] = [
-        Sample(name: "circle", chapter: 3, chapterTitle: "Circles", summary: "A circle made of 360 small steps", draw: circle),
-        Sample(name: "circles", chapter: 3, chapterTitle: "Circles", summary: "Nine circles, each rotated by 40 degrees", draw: circles),
-        Sample(name: "flower", chapter: 3, chapterTitle: "Circles", summary: "Six petals made of 60 degree arcs", draw: flower),
-        Sample(name: "sun", chapter: 3, chapterTitle: "Circles", summary: "Nine rays made of quarter arcs", draw: sun),
+    static let shapes: [Shapes.Shape] = [
+        Shapes.Shape(name: "circle", chapter: 3, chapterTitle: "Circles", summary: "A circle made of 360 small steps", draw: circle),
+        Shapes.Shape(name: "circles", chapter: 3, chapterTitle: "Circles", summary: "Nine circles, each rotated by 40 degrees", draw: circles),
+        Shapes.Shape(name: "flower", chapter: 3, chapterTitle: "Circles", summary: "Six petals made of 60 degree arcs", draw: flower),
+        Shapes.Shape(name: "sun", chapter: 3, chapterTitle: "Circles", summary: "Nine rays made of quarter arcs", draw: sun),
     ]
 }

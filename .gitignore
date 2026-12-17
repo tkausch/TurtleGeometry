@@ -62,5 +62,5 @@ DerivedData/
 
 Carthage/Build/
 
-# Output of `swift run TurtleSamples`
-SampleOutput/
+# Output of `swift run TurtleShapes`
+ShapeOutput/

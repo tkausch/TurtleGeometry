@@ -1,26 +1,26 @@
 //
-//  SamplesTests.swift
+//  ShapesTests.swift
 //  TurtleGeometryKitTests
 //
 import Testing
 @testable import TurtleGeometryKit
 
-struct SamplesTests {
+struct ShapesTests {
 
     @Test func namesAreUnique() {
-        let names = Samples.all.map { $0.name.lowercased() }
+        let names = Shapes.all.map { $0.name.lowercased() }
         #expect(Set(names).count == names.count)
     }
 
-    @Test func samplesAreInBookOrder() {
-        let chapters = Samples.all.map(\.chapter)
+    @Test func shapesAreInBookOrder() {
+        let chapters = Shapes.all.map(\.chapter)
         #expect(chapters == chapters.sorted())
     }
 
-    @Test(arguments: Samples.all.map(\.name))
-    func sampleDrawsInsideItsCanvas(_ name: String) throws {
-        let sample = try #require(Samples.named(name))
-        let drawing = sample.draw()
+    @Test(arguments: Shapes.all.map(\.name))
+    func shapeDrawsInsideItsCanvas(_ name: String) throws {
+        let shape = try #require(Shapes.named(name))
+        let drawing = shape.draw()
 
         #expect(!drawing.lines.isEmpty)
         for line in drawing.lines {
@@ -32,7 +32,7 @@ struct SamplesTests {
     }
 
     @Test func namedIgnoresCase() {
-        #expect(Samples.named("FLOWER")?.name == "flower")
-        #expect(Samples.named("nothing") == nil)
+        #expect(Shapes.named("FLOWER")?.name == "flower")
+        #expect(Shapes.named("nothing") == nil)
     }
 }

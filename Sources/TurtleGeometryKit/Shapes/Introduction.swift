@@ -38,7 +38,7 @@ enum Introduction {
         }
     }
 
-    static let samples: [Sample] = [
-        Sample(name: "funnyThing", chapter: 1, chapterTitle: "Introduction", summary: "A figure drawn with forward and right", draw: funnyThing),
+    static let shapes: [Shapes.Shape] = [
+        Shapes.Shape(name: "funnyThing", chapter: 1, chapterTitle: "Introduction", summary: "A figure drawn with forward and right", draw: funnyThing),
     ]
 }

@@ -7,7 +7,14 @@
 
 import Foundation
 
-/// The color palette available for turtle graphics
+/// Named colors for the turtle's pen and the canvas background, taken from the Material Design palette.
+///
+/// ```swift
+/// 🐢.penColor(ColorPalette.amber.color)
+/// let canvas = Canvas(size: Vec2D(400, 400), color: .white)
+/// ```
+///
+/// Iterate over `ColorPalette.allCases` to cycle through all of them.
 public enum ColorPalette: String, CaseIterable, Sendable {
 
     case black
@@ -32,6 +39,7 @@ public enum ColorPalette: String, CaseIterable, Sendable {
     case grey
     case blueGrey
 
+    /// The palette entry as a ``Color``, named after the case, e.g. `amber`.
     public var color: Color {
         switch self {
         case .black: return Color(hex: "000000", name: self.rawValue)!

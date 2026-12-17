@@ -26,11 +26,19 @@ public struct Canvas: Sendable, Equatable {
         size * 0.5
     }
 
+    /// Creates a canvas with any background color.
+    /// - Parameters:
+    ///   - size: the width (`x`) and height (`y`) in points.
+    ///   - background: the background color.
     public init(size: Vec2D, background: Color) {
         self.size = size
         self.background = background
     }
 
+    /// Creates a canvas with a background from the palette.
+    /// - Parameters:
+    ///   - size: the width (`x`) and height (`y`) in points.
+    ///   - color: the background color. Defaults to black.
     public init(size: Vec2D, color: ColorPalette = .black) {
         self.init(size: size, background: color.color)
     }
